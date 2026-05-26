@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sportsbook Mundial 2026 🏆</title>
+    <style>
+        /* --- ESTÉTICA PREMIUM ESTILO BETWAY --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1, h2, h3 { font-weight: 700; letter-spacing: -0.5px; }
+        h1 { font-size: 2.5rem; color: #ffffff; margin-bottom: 5px; }
+        h1 span { color: #00e676; }
+        h2 { font-size: 1.4rem; color: #9e9e9e; font-weight: 400; margin-top: 0; }
+
+        .container {
+            max-width: 750px;
+            margin: 20px auto;
+            background-color: #1e1e1e;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            border: 1px solid #2d2d2d;
+            text-align: left;
+        }
+
+        input {
+            font-family: inherit; padding: 14px; margin: 15px 0; border-radius: 8px;
+            border: 1px solid #3d3d3d; background: #2d2d2d; color: white; font-size: 16px;
+            width: 100%; box-sizing: border-box; transition: border 0.2s;
+        }
+        input:focus { border-color: #00e676; outline: none; }
+
+        button {
+            font-family: inherit; font-weight: 600; font-size: 1rem; background: #00e676;
+            color: #121212; padding: 14px 28px; border-radius: 8px; border: none;
+            cursor: pointer; transition: background 0.2s, transform 0.1s; width: 100%; box-sizing: border-box;
+        }
+        button:hover { background: #00c853; }
+        button:active { transform: scale(0.98); }
+        button:disabled { background: #424242; color: #757575; cursor: not-allowed; transform: none; }
+
+        .btn-secundario { background: #2d2d2d; color: #ffffff; border: 1px solid #3d3d3d; margin-top: 10px; }
+        .btn-secundario:hover { background: #3d3d3d; }
+
+        .hidden { display: none !important; }
+
+        /* Cuadrícula de Grupos */
+        .grid-grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1300px; margin: 30px auto; }
+        .grupo-card { background: #1e1e1e; border-radius: 12px; border: 1px solid #2d2d2d; box-shadow: 0 4px 10px rgba(0,0,0,0.3); overflow: hidden; text-align: left; }
+        .grupo-header { background: #2d2d2d; padding: 12px 15px; font-weight: bold; font-size: 1.1rem; color: #00e676; border-bottom: 1px solid #3d3d3d; }
+
+        .equipo-option { display: flex; align-items: center; padding: 12px 15px; cursor: pointer; border-bottom: 1px solid #2d2d2d; transition: background 0.2s; user-select: none; }
+        .equipo-option:last-child { border-bottom: none; }
+        .equipo-option:hover { background-color: #252525; }
+        .equipo-option input { display: none; }
+        
+        .bandera { width: 28px; height: 20px; object-fit: cover; border-radius: 3px; margin-right: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+        .nombre-equipo { font-weight: 500; color: #e0e0e0; flex-grow: 1; }
+        
+        .cuota-box { background: #2d2d2d; color: #00e676; font-weight: 600; padding: 6px 14px; border-radius: 6px; font-size: 0.9rem; border: 1px solid #3d3d3d; transition: all 0.2s; }
+        .equipo-option:hover .cuota-box { border-color: #00e676; }
+        
+        .equipo-option.selected { background: rgba(0, 230, 118, 0.08); }
+        .equipo-option.selected .nombre-equipo { color: #ffffff; font-weight: 600; }
+        .equipo-option.selected .cuota-box { background: #00e676; color: #121212; border-color: #00e676; }
+
+        /* Estilo bloqueado */
+        .grid-grupos.bloqueado .equipo-option { cursor: default; pointer-events: none; }
+        .grid-grupos.bloqueado .equipo-option:not(.selected) { opacity: 0.3; }
+        .grid-grupos.bloqueado .cuota-box { border-color: #3d3d3d; }
+
+        /* Tabla de Clasificación */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 14px; text-align: left; border-bottom: 1px solid #2d2d2d; }
+        th { color: #9e9e9e; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; }
+        td { color: #ffffff; }
+        tr:hover td { background: #252525; }
+        
+        .sala-tag { font-weight: 700; color: #ffffff; background: #2d2d2d; padding: 6px 14px; border-radius: 6px; border: 1px solid #3d3d3d; font-size: 1.2rem; }
+
+        /* Banner Recompensa */
+        .recompensa-box { background: rgba(0, 230, 118, 0.05); border: 1px dashed #00e676; border-radius: 8px; padding: 12px 15px; margin: 20px 0 10px 0; font-size: 0.95rem; color: #e0e0e0; }
+
+        /* Panel Admin */
+        .admin-row { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #3d3d3d; }
+        .admin-pts { font-weight: bold; color: #00e676; font-size: 1.2rem; margin: 0 15px; }
+        .btn-admin-action { width: auto; padding: 5px 15px; margin: 0 5px; background: #3d3d3d; color: white; }
+    </style>
+</head>
+<body>
+
+    <h1 style="margin-top: 30px;">BET<span>WAY</span> FANTASY</h1>
+    <h2>Mundial 2026 — Lobby de Amigos</h2>
+
+    <div id="seccion-registro" class="container" style="text-align: center; max-width: 450px;">
+        <h3 style="margin-top: 0; font-size: 1.5rem;">Registro de Mánager</h3>
+        <p id="txt-info-enlace" style="color: #00e676; font-size: 0.9rem;" class="hidden">🔗 Te vas a unir mediante un enlace de invitación.</p>
+        <input type="text" id="input-nombre" placeholder="Tu Nombre de Usuario">
+        <button onclick="entrarJuego()">Acceder al Lobby</button>
+    </div>
+
+    <div id="seccion-sala" class="container hidden" style="text-align: center; max-width: 450px;">
+        <h3 style="margin-top: 0;">Panel de: <span id="nombre-saludo" style="color:#00e676;"></span></h3>
+        <hr style="border-color:#2d2d2d; margin:20px 0;">
+        <button onclick="crearSala()">+ Crear Nueva Liga</button>
+        <div style="margin: 20px 0; color: #616161; font-size: 0.9rem;">O INGRESA UN CÓDIGO</div>
+        <input type="text" id="input-codigo-sala" placeholder="Código de Liga Privada">
+        <button onclick="unirseSala()" class="btn-secundario">Unirse a Liga</button>
+        <button onclick="cerrarSesionLocal()" class="btn-secundario" style="color: #ff5252; border-color: #5c2626; font-size: 0.85rem; margin-top:25px;">🚪 Cambiar de Usuario</button>
+    </div>
+
+    <div id="seccion-juego" class="hidden">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <span style="color: #9e9e9e; font-size: 0.9rem; display: block; text-transform: uppercase;">Liga Activa</span>
+                    <span id="codigo-actual" class="sala-tag">-----</span>
+                    <button onclick="copiarEnlaceInvitacion()" style="width: auto; padding: 4px 10px; font-size: 0.75rem; background: #2d2d2d; color: #00e676; border: 1px solid #3d3d3d; margin-left: 10px; border-radius: 4px; display: inline-block; vertical-align: middle;">📋 Copiar Enlace</button>
+                </div>
+                <div style="text-align: right; display: flex; gap: 10px; align-items: center;">
+                    <span id="txt-candado" style="color: #ff5252; font-weight: bold; font-size: 0.9rem;" class="hidden">🔒 PRONÓSTICOS CERRADOS</span>
+                    <button id="btn-confirmar" onclick="guardarVotos()" style="width: auto; padding: 10px 25px;">💾 Confirmar Pronósticos</button>
+                    <button onclick="cerrarSesionLocal()" style="width: auto; padding: 10px 15px; background: #2d2d2d; color:#ff5252; border: 1px solid #3d3d3d;">🚪 Salir</button>
+                </div>
+            </div>
+            
+            <div id="box-recompensa" class="recompensa-box hidden">
+                🏆 <b>Recompensa de la Liga:</b> <span id="txt-recompensa-valor"></span>
+            </div>
+
+            <h3 style="margin: 25px 0 10px 0; font-size: 1.3rem; border-bottom: 1px solid #2d2d2d; padding-bottom: 10px;">📊 Tabla de Posiciones</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th>Mánager</th>
+                        <th>Predicciones</th>
+                        <th>Puntos</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-ranking"></tbody>
+            </table>
+        </div>
+
+        <div class="grid-grupos" id="contenedor-grupos"></div>
+    </div>
+
+    <div id="seccion-admin" class="container hidden">
+        <h2 style="color: #00e676;">⚙️ Panel del Administrador (Control de Puntos Reales)</h2>
+        <p>Modifica los puntos de cada selección según los partidos reales. Las tablas de tus amigos se recalcularán solas al instante.</p>
+        <button onclick="salirAdmin()" class="btn-secundario" style="margin-bottom: 20px;">Volver al Juego</button>
+        <div id="lista-admin-equipos"></div>
+    </div>
+
+    <div style="margin-top: 50px; padding: 20px; opacity: 0.3;">
+        <span onclick="entrarModoAdmin()" style="cursor: pointer; font-size: 0.8rem; color: #888;">⚙️ Modo Administrador</span>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // 🔗 CREDENCIALES CONFIGURADAS Y LISTAS
+        const firebaseConfig = {
+            apiKey: "AIzaSyBOTqk7ZOHd_K-G3yVceArji_J_flhIzog",
+            authDomain: "mundial2k26.firebaseapp.com",
+            projectId: "mundial2k26",
+            storageBucket: "mundial2k26.firebasestorage.app",
+            messagingSenderId: "91868494889",
+            appId: "1:91868494889:web:43fd0552f552a70eabb038",
+            measurementId: "G-FHYSWJKJW3"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let usuarioActual = { id: "", nombre: "", sala: "", votos: {}, pronosticosBloqueados: false };
+        let basePuntosGlobal = {}; 
+        let codigoSalaDesdeUrl = "";
+
+        const flagsCodes = {
+            "México": "mx", "Sudáfrica": "za", "Corea": "kr", "Chequia": "cz",
+            "Canadá": "ca", "Bosnia": "ba", "Qatar": "qa", "Suiza": "ch",
+            "Brasil": "br", "Marruecos": "ma", "Haití": "ht", "Escocia": "gb-sct",
+            "EE.UU.": "us", "Paraguay": "py", "Australia": "au", "Turquía": "tr",
+            "Alemania": "de", "Curazao": "cw", "C. de Marfil": "ci", "Ecuador": "ec",
+            "Países Bajos": "nl", "Japón": "jp", "Suecia": "se", "Túnez": "tn",
+            "Bélgica": "be", "Egipto": "eg", "Irán": "ir", "N. Zelanda": "nz",
+            "España": "es", "Cabo Verde": "cv", "Arabia S.": "sa", "Uruguay": "uy",
+            "Francia": "fr", "Senegal": "sn", "Irak": "iq", "Noruega": "no",
+            "Argentina": "ar", "Argelia": "dz", "Austria": "at", "Jordania": "jo",
+            "Portugal": "pt", "RD Congo": "cd", "Uzbekistán": "uz", "Colombia": "co",
+            "Inglaterra": "gb-eng", "Croacia": "hr", "Ghana": "gh", "Panamá": "pa"
+        };
+
+        const mundialData = {
+            "Grupo A": ["México", "Sudáfrica", "Corea", "Chequia"], "Grupo B": ["Canadá", "Bosnia", "Qatar", "Suiza"],
+            "Grupo C": ["Brasil", "Marruecos", "Haití", "Escocia"], "Grupo D": ["EE.UU.", "Paraguay", "Australia", "Turquía"],
+            "Grupo E": ["Alemania", "Curazao", "C. de Marfil", "Ecuador"], "Grupo F": ["Países Bajos", "Japón", "Suecia", "Túnez"],
+            "Grupo G": ["Bélgica", "Egipto", "Irán", "N. Zelanda"], "Grupo H": ["España", "Cabo Verde", "Arabia S.", "Uruguay"],
+            "Grupo I": ["Francia", "Senegal", "Irak", "Noruega"], "Grupo J": ["Argentina", "Argelia", "Austria", "Jordania"],
+            "Grupo K": ["Portugal", "RD Congo", "Uzbekistán", "Colombia"], "Grupo L": ["Inglaterra", "Croacia", "Ghana", "Panamá"]
+        };
+
+        // --- SISTEMA AUTO-LOGIN E DETECCIÓN DE ENLACE ---
+        window.addEventListener('DOMContentLoaded', async () => {
+            // 📡 Comprobar si viene un código de sala en el enlace (?sala=XXXXX)
+            const params = new URLSearchParams(window.location.search);
+            if(params.has('sala')) {
+                codigoSalaDesdeUrl = params.get('sala').trim().toUpperCase();
+                document.getElementById('txt-info-enlace').classList.remove('hidden');
+            }
+
+            const savedUserId = localStorage.getItem('bf_userid');
+            if (savedUserId) {
+                const docUser = await getDoc(doc(db, "usuarios", savedUserId));
+                if (docUser.exists()) {
+                    usuarioActual = docUser.data();
+                    document.getElementById('nombre-saludo').innerText = usuarioActual.nombre;
+                    document.getElementById('seccion-registro').classList.add('hidden');
+                    
+                    // Si entró por enlace con un usuario viejo, priorizar unirse a la nueva sala
+                    if (codigoSalaDesdeUrl && usuarioActual.sala !== codigoSalaDesdeUrl) {
+                        const docSala = await getDoc(doc(db, "salas", codigoSalaDesdeUrl));
+                        if(docSala.exists()) {
+                            await unirseConCodigo(codigoSalaDesdeUrl);
+                            return;
+                        }
+                    }
+
+                    if (usuarioActual.sala) {
+                        document.getElementById('seccion-juego').classList.remove('hidden');
+                        document.getElementById('codigo-actual').innerText = usuarioActual.sala;
+                        generarEstructuraGrupos();
+                        marcarVotosGuardadosPrevios();
+                        verificarBloqueoUI();
+                        cargarDatosSalaUI(usuarioActual.sala);
+                        activarEscuchadorClasificacion(usuarioActual.sala);
+                    } else {
+                        document.getElementById('seccion-sala').classList.remove('hidden');
+                    }
+                } else {
+                    localStorage.removeItem('bf_userid');
+                }
+            }
+        });
+
+        window.cerrarSesionLocal = function() {
+            if(confirm("¿Seguro que quieres cerrar sesión de este usuario en este dispositivo?")) {
+                localStorage.removeItem('bf_userid');
+                // Limpiar parámetros de url al salir para no forzar re-login en la misma sala
+                window.location.href = window.location.pathname;
+            }
+        };
+
+        onSnapshot(doc(db, "mundial", "puntos_reales"), (docSnap) => {
+            if (docSnap.exists()) { basePuntosGlobal = docSnap.data(); } 
+            else {
+                let inicial = {}; Object.values(mundialData).flat().forEach(p => inicial[p] = 0);
+                setDoc(doc(db, "mundial", "puntos_reales"), inicial); basePuntosGlobal = inicial;
+            }
+            if(usuarioActual.sala) actualizarClasificacionVisual(); 
+            recompilarPanelAdmin();
+        });
+
+        window.entrarJuego = async function() {
+            const nombre = document.getElementById('input-nombre').value.trim();
+            if(!nombre) return alert("Por favor escribe un nombre.");
+            usuarioActual.id = "user_" + Date.now();
+            usuarioActual.nombre = nombre;
+
+            await setDoc(doc(db, "usuarios", usuarioActual.id), { id: usuarioActual.id, nombre: nombre, sala: "", votos: {}, puntosTotales: 0, pronosticosBloqueados: false });
+            
+            localStorage.setItem('bf_userid', usuarioActual.id);
+            document.getElementById('nombre-saludo').innerText = nombre;
+            document.getElementById('seccion-registro').classList.add('hidden');
+
+            // Si venía de un enlace de invitación, meterlo directo a la sala tras poner su nombre
+            if(codigoSalaDesdeUrl) {
+                const docSala = await getDoc(doc(db, "salas", codigoSalaDesdeUrl));
+                if(docSala.exists()) {
+                    await unirseConCodigo(codigoSalaDesdeUrl);
+                } else {
+                    alert("❌ El enlace contiene un código de sala que ya no existe. Te redirigimos al panel general.");
+                    document.getElementById('seccion-sala').classList.remove('hidden');
+                }
+            } else {
+                document.getElementById('seccion-sala').classList.remove('hidden');
+            }
+        };
+
+        window.crearSala = async function() {
+            const recompensaInput = prompt("🎁 Escribe la recompensa de esta porra:\n(Ej: La cena del viernes la pagan los perdedores, 50€ de bote, etc.)");
+            const recompensaTexto = recompensaInput ? recompensaInput.trim() : "¡La gloria eterna!";
+
+            const codigo = Math.random().toString(36).substring(2, 7).toUpperCase();
+            await setDoc(doc(db, "salas", codigo), { 
+                codigo: codigo, 
+                creador: usuarioActual.nombre,
+                recompensa: recompensaTexto
+            });
+            await unirseConCodigo(codigo);
+        };
+
+        window.unirseSala = async function() {
+            const codigo = document.getElementById('input-codigo-sala').value.trim().toUpperCase();
+            if(!codigo) return alert("Introduce un código válido.");
+            const docSala = await getDoc(doc(db, "salas", codigo));
+            if(docSala.exists()) { await unirseConCodigo(codigo); } else { alert("❌ Código incorrecto."); }
+        };
+
+        async function unirseConCodigo(codigo) {
+            usuarioActual.sala = codigo;
+            await updateDoc(doc(db, "usuarios", usuarioActual.id), { sala: codigo });
+            document.getElementById('seccion-sala').classList.add('hidden');
+            document.getElementById('seccion-juego').classList.remove('hidden');
+            document.getElementById('codigo-actual').innerText = codigo;
+            generarEstructuraGrupos();
+            marcarVotosGuardadosPrevios();
+            verificarBloqueoUI();
+            cargarDatosSalaUI(codigo);
+            activarEscuchadorClasificacion(codigo);
+        }
+
+        async function cargarDatosSalaUI(codigoSala) {
+            const docSala = await getDoc(doc(db, "salas", codigoSala));
+            if (docSala.exists() && docSala.data().recompensa) {
+                document.getElementById('txt-recompensa-valor').innerText = docSala.data().recompensa;
+                document.getElementById('box-recompensa').classList.remove('hidden');
+            } else {
+                document.getElementById('box-recompensa').classList.add('hidden');
+            }
+        }
+
+        // 📋 FUNCIÓN PARA COPIAR EL ENLACE DE INVITACIÓN DIRECTA
+        window.copiarEnlaceInvitacion = function() {
+            if(!usuarioActual.sala) return;
+            // Genera una url limpia independientemente de dónde tengas alojado el archivo index.html
+            const urlBase = window.location.origin + window.location.pathname;
+            const urlInvitacion = `${urlBase}?sala=${usuarioActual.sala}`;
+            
+            navigator.clipboard.writeText(urlInvitacion).then(() => {
+                alert(`📋 ¡Enlace de invitación copiado!\n\nEnvíaselo a tus amigos por WhatsApp:\n${urlInvitacion}`);
+            }).catch(() => {
+                // Alternativa por si falla el portapapeles nativo en algunos móviles viejos
+                prompt("Copia este enlace para mandárselo a tus amigos:", urlInvitacion);
+            });
+        };
+
+        function generarEstructuraGrupos() {
+            const contenedor = document.getElementById('contenedor-grupos');
+            contenedor.innerHTML = ""; 
+            for (const [grupo, equipos] of Object.entries(mundialData)) {
+                let groupHTML = `<div class="grupo-card"><div class="grupo-header">${grupo}</div>`;
+                equipos.forEach(equipo => {
+                    const isoCode = flagsCodes[equipo] || "un";
+                    groupHTML += `
+                        <label class="equipo-option" data-equipo-name="${equipo}">
+                            <input type="checkbox" name="${grupo}" value="${equipo}">
+                            <img class="bandera" src="https://flagcdn.com/w40/${isoCode}.png" alt="${equipo}">
+                            <span class="nombre-equipo">${equipo}</span>
+                            <span class="cuota-box">ELEGIR</span>
+                        </label>
+                    `;
+                });
+                groupHTML += `</div>`;
+                contenedor.innerHTML += groupHTML;
+            }
+
+            document.querySelectorAll('.equipo-option input').forEach(input => {
+                input.addEventListener('change', function() {
+                    const tarjeta = this.closest('.grupo-card');
+                    const seleccionados = tarjeta.querySelectorAll('input:checked');
+                    if(seleccionados.length > 2) {
+                        this.checked = false;
+                        alert("Límite excedido: Solo puedes seleccionar 2 opciones por grupo.");
+                    } else {
+                        this.parentElement.classList.toggle('selected', this.checked);
+                        this.parentElement.querySelector('.cuota-box').innerText = this.checked ? "✓ CLASIFICA" : "ELEGIR";
+                    }
+                });
+            });
+        }
+
+        function marcarVotosGuardadosPrevios() {
+            if(!usuarioActual.votos) return;
+            for(let grupo in usuarioActual.votos) {
+                usuarioActual.votos[grupo].forEach(pais => {
+                    const label = document.querySelector(`[data-equipo-name="${pais}"]`);
+                    if(label) {
+                        const input = label.querySelector('input');
+                        input.checked = true;
+                        label.classList.add('selected');
+                        label.querySelector('.cuota-box').innerText = "✓ CLASIFICA";
+                    }
+                });
+            }
+        }
+
+        function verificarBloqueoUI() {
+            if(usuarioActual.pronosticosBloqueados) {
+                document.getElementById('contenedor-grupos').classList.add('bloqueado');
+                document.getElementById('btn-confirmar').disabled = true;
+                document.getElementById('txt-candado').classList.remove('hidden');
+            }
+        }
+
+        window.guardarVotos = async function() {
+            if(usuarioActual.pronosticosBloqueados) return;
+
+            let elecciones = {}; let faltaGrupo = false;
+            for (const grupo of Object.keys(mundialData)) {
+                const tarjeta = Array.from(document.querySelectorAll('.grupo-card')).find(card => card.querySelector('.grupo-header').innerText === grupo);
+                const seleccionados = Array.from(tarjeta.querySelectorAll('input:checked')).map(cb => cb.value);
+                if(seleccionados.length !== 2) faltaGrupo = true;
+                elecciones[grupo] = seleccionados;
+            }
+            if(faltaGrupo) return alert("⚠️ Selección incompleta. Debes rellenar los 12 grupos antes de bloquear tu boleto.");
+
+            const confirmarCierre = confirm("⚠️ ¡ATENCIÓN! Una vez confirmes tus pronósticos quedarán bloqueados para todo el torneo y NUNCA MÁS se podrán modificar. ¿Estás seguro de tu convocatoria?");
+            if(!confirmarCierre) return;
+
+            await updateDoc(doc(db, "usuarios", usuarioActual.id), { 
+                votos: elecciones,
+                pronosticosBloqueados: true 
+            });
+
+            usuarioActual.votos = elecciones; 
+            usuarioActual.pronosticosBloqueados = true;
+            
+            verificarBloqueoUI();
+            alert("🔒 ¡Pronósticos bloqueados con éxito! Tu boleto está sellado. ¡Buena suerte en el Mundial!");
+        };
+
+        let listaUsuariosGlobal = [];
+        function activarEscuchadorClasificacion(codigoSala) {
+            const q = query(collection(db, "usuarios"), where("sala", "==", codigoSala));
+            onSnapshot(q, (querySnapshot) => {
+                listaUsuariosGlobal = [];
+                querySnapshot.forEach((doc) => { 
+                    const uData = doc.data();
+                    listaUsuariosGlobal.push(uData); 
+                    if(uData.id === usuarioActual.id) {
+                        usuarioActual.pronosticosBloqueados = uData.pronosticosBloqueados;
+                        verificarBloqueoUI();
+                    }
+                });
+                actualizarClasificacionVisual();
+            });
+        }
+
+        function actualizarClasificacionVisual() {
+            const tabla = document.getElementById('tabla-ranking');
+            if(!tabla) return; tabla.innerHTML = "";
+
+            let usuariosCalculados = listaUsuariosGlobal.map(user => {
+                let sumaTotal = 0;
+                for(let g in user.votos) {
+                    user.votos[g].forEach(pais => { sumaTotal += (basePuntosGlobal[pais] || 0); });
+                }
+                return { ...user, puntosTotales: sumaTotal };
+            });
+
+            usuariosCalculados.sort((a, b) => b.puntosTotales - a.puntosTotales);
+
+            usuariosCalculados.forEach((user, index) => {
+                let misEquipos = [];
+                for(let g in user.votos) misEquipos.push(...user.votos[g]);
+                let textoEquipos = misEquipos.length > 0 ? misEquipos.join(", ") : "Sin pronósticos";
+                let candadoIcono = user.pronosticosBloqueados ? "🔒 " : "⏳ ";
+
+                tabla.innerHTML += `
+                    <tr>
+                        <td><b>#${index + 1}</b></td>
+                        <td style="font-weight: 600; color: #00e676;">${candadoIcono}${user.nombre}</td>
+                        <td style="font-size:11px; color:#aaa; max-width: 300px;">${textoEquipos}</td>
+                        <td style="font-weight:700; color:#ffffff;">${user.puntosTotales} PTS</td>
+                    </tr>
+                `;
+            });
+        }
+
+        window.entrarModoAdmin = function() {
+            const pass = prompt("Introduce la contraseña de Administrador:");
+            if(pass === "admin123") {
+                document.getElementById('seccion-registro').classList.add('hidden');
+                document.getElementById('seccion-sala').classList.add('hidden');
+                document.getElementById('seccion-juego').classList.add('hidden');
+                document.getElementById('seccion-admin').classList.remove('hidden');
+            } else { alert("Contraseña incorrecta."); }
+        };
+
+        window.salirAdmin = function() {
+            document.getElementById('seccion-admin').classList.add('hidden');
+            if(usuarioActual.sala) { document.getElementById('seccion-juego').classList.remove('hidden'); } 
+            else { document.getElementById('seccion-registro').classList.remove('hidden'); }
+        };
+
+        function recompilarPanelAdmin() {
+            const contenedorAdmin = document.getElementById('lista-admin-equipos');
+            if(!contenedorAdmin) return; contenedorAdmin.innerHTML = "";
+            const todosLosEquipos = Object.values(mundialData).flat().sort();
+
+            todosLosEquipos.forEach(equipo => {
+                const ptsActuales = basePuntosGlobal[equipo] || 0;
+                contenedorAdmin.innerHTML += `
+                    <div class="admin-row">
+                        <span><b>${equipo}</b></span>
+                        <div>
+                            <button class="btn-admin-action" onclick="modificarPuntosPais('${equipo}', -1)">-1</button>
+                            <span class="admin-pts">${ptsActuales}</span>
+                            <button class="btn-admin-action" onclick="modificarPuntosPais('${equipo}', 1)" style="background:#00e676; color:#121212;">+1</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        window.modificarPuntosPais = async function(pais, valor) {
+            let nuevosPuntos = (basePuntosGlobal[pais] || 0) + valor;
+            if (nuevosPuntos < 0) nuevosPuntos = 0;
+            basePuntosGlobal[pais] = nuevosPuntos;
+            await updateDoc(doc(db, "mundial", "puntos_reales"), { [pais]: nuevosPuntos });
+        };
+    </script>
+</body>
+</html>
